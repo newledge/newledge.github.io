@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yongzhe Zhang · 张永哲 | Spatial Intelligence, Computer Vision &amp; GeoAI</title>
+<meta name="description" content="Research by Yongzhe Zhang (张永哲) on remote sensing, depth estimation, robot interception and driving scene analysis. Videos, patents and background.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="Lora.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.3L21 10.8c1 .6 1 1.8 0 2.4L8.4 20.5C7.3 21.1 6 20.45 6 19.2Z"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H5a2.5 2.5 0 0 0-2.5 2.5v8A2.5 2.5 0 0 0 5 15.5h.5"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h5"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.26.79-.56v-2.16c-3.21.69-3.89-1.36-3.89-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.11-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.97 10.97 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06a4.47 4.47 0 0 1 1.19 3.1c0 4.44-2.7 5.41-5.28 5.7.42.36.79 1.06.79 2.14v3.18c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7Z"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#about" aria-label="Yongzhe Zhang"><img src="mark.svg" alt="" width="39" height="36">Yongzhe Zhang</a>
+<nav id="nav" aria-label="Sections">
+<a href="#about" aria-current="location" data-zh="关于我">About</a>
+<a href="#videos" data-zh="视频">Videos</a>
+<a href="#research" data-zh="研究方向">Research</a>
+<a href="#patents" data-zh="专利">Patents</a>
+<a href="#background" data-zh="个人经历">Background</a>
+</nav>
+<div class="tools">
+<button class="language" type="button" aria-label="切换到中文" lang="zh-CN"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>中文</span></button>
+<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+</div>
+</div></header>
+<main class="wrap">
+<section id="about" class="intro">
+<div class="bio">
+<p class="field" data-zh="空间智能、计算机视觉与地理空间人工智能">Spatial Intelligence, Computer Vision &amp; GeoAI</p>
+<h1><span data-zh="张永哲">Yongzhe Zhang</span> <small data-zh="Yongzhe Zhang" lang="zh-CN">张永哲</small></h1>
+<p class="post"><strong data-zh="算法工程师">Algorithm Engineer</strong><br><span data-zh="云南省地矿测绘院有限公司">Yunnan Geological and Mining Surveying and Mapping Institute Co., Ltd.</span></p>
+<p class="summary" data-zh="我研究如何从影像中判断物体的边界、距离和运动轨迹。在遥感影像中，我关注如何分开紧挨着的建筑。在道路和机器人场景中，我研究如何预测物体下一刻的位置。">I study how machines perceive space and motion. In overhead imagery, I trace individual buildings where roofs touch. In road scenes and robotics, I estimate distances and predict where objects will move next.</p>
+<a class="grants" href="#patents"><span><strong>4</strong><span data-zh="项中国授权发明专利">granted Chinese invention patents</span></span><span><strong>3</strong><span data-zh="项为第一发明人">as first inventor</span></span></a>
+<div class="contact"><span class="email"><a href="mailto:albertzhangyongzhe@gmail.com"><svg><use href="#mail"/></svg>albertzhangyongzhe@gmail.com</a><button id="copyEmail" aria-label="Copy email" title="Copy email"><svg><use href="#copy"/></svg></button><span role="status" id="copied"></span></span>
+<a class="gh" href="https://github.com/newledge" target="_blank" rel="noopener noreferrer"><svg><use href="#git"/></svg>GitHub</a></div>
+</div>
+<div class="art" aria-hidden="true"><img src="terrain.webp" width="1536" height="1024" alt="" fetchpriority="high"></div>
+</section>
+<section id="videos">
+<h2 data-zh="研究视频">Research videos</h2>
+<div class="films">
+<article>
+<button class="poster" type="button" data-clip="geo">
+<img src="geo.jpg" width="1280" height="720" alt="">
+<span class="play"><svg><use href="#play"/></svg></span><span class="duration">0:10</span>
+</button>
+<h3 id="geo-title"><span>GeoAI</span> <b aria-hidden="true">/</b> <span data-zh="遥感建筑实例分割">Building segmentation</span></h3>
+<p data-zh="屋顶连在一起时，如何分清每一栋楼？画面从 V7 的连片区域切换到 A5 的逐栋轮廓，展示相邻建筑的分界。">Where does one roof end and the next begin? The wipe compares connected regions in V7 with individual building outlines in A5.</p>
+</article>
+<article>
+<button class="poster" type="button" data-clip="oipp">
+<img src="oipp.jpg" width="1152" height="648" alt="">
+<span class="play"><svg><use href="#play"/></svg></span><span class="duration">2:01</span>
+</button>
+<h3 id="oipp-title"><span>OIPP</span> <b aria-hidden="true">/</b> <span data-zh="机器人空中物体拦截">Robotic interception</span></h3>
+<p data-zh="四足机器人在仿真中调整位置，尝试接住风车、纸杯等五类物体。回放对比了两种方法的拦截误差。">A simulated quadruped moves to catch five types of objects, including a pinwheel and a paper cup. The replay compares the errors of two interception methods.</p>
+</article>
+<article>
+<button class="poster" type="button" data-clip="ppr">
+<img src="ppr.jpg" width="1152" height="648" alt="">
+<span class="play"><svg><use href="#play"/></svg></span><span class="duration">0:19</span>
+</button>
+<h3 id="ppr-title"><span>PPR</span> <b aria-hidden="true">/</b> <span data-zh="道路风险预测与主动避险">Predicting road hazards</span></h3>
+<p data-zh="道路录像与车辆位置、风险曲线同步回放，展示系统何时发出避险请求。车辆响应由程序模拟。">An offline replay aligns road footage with vehicle positions and a risk curve. It shows when the system requests an evasive maneuver and how a simulated vehicle responds.</p>
+</article>
+</div>
+</section>
+<section id="research" class="row">
+<h2 data-zh="研究方向">Research</h2>
+<div class="entries">
+<article><h3 data-zh="遥感建筑分割与变化检测">Building segmentation and change detection</h3><p data-zh="我对比不同时期的遥感影像，研究如何区分真实的建筑变化与阴影、配准偏差造成的差异，并将相邻屋顶划分为独立的建筑轮廓。">I compare images taken at different times to separate genuine building changes from shifts in shadows or image alignment. I also work on tracing individual buildings where adjacent roofs touch.</p></article>
+<article><h3 data-zh="深度估计与空间感知">Depth estimation and spatial perception</h3><p data-zh="我用双目图像估计物体距离，分析误差如何随距离变化。EdgeCAM 和 ThermoEdgeCAM 的研究关注深度图中的物体边界，以及夜间热成像能够提供的空间线索。">I use stereo pairs to estimate distance and study how errors grow with range. In EdgeCAM and ThermoEdgeCAM, I investigate object boundaries in depth maps and the spatial cues available in thermal imagery at night.</p></article>
+<article><h3 data-zh="运动预测与机器人决策">Motion prediction and robot decisions</h3><p data-zh="预测物体将落到哪里，还要判断机器人能否及时赶到。我在仿真中测试预测误差对拦截结果的影响，并用道路录像研究车辆轨迹交汇时的风险。">Catching an object requires predicting both where it will land and whether the robot can reach that point in time. I test these decisions in simulation and study related timing problems where vehicle paths intersect.</p></article>
+</div>
+</section>
+<section id="patents" class="row"><h2 data-zh="授权专利">Granted patents</h2>
+<div class="entries">
+<article><div class="meta"><time datetime="2026-08-25" data-zh="2026 年 8 月 25 日">25 August 2026</time><span data-zh="第二发明人">Second-listed inventor</span></div>
+<h3 data-zh="基于 EdgeCAM-Depth 网络的车辆前方目标单目测距方法">Monocular distance estimation with EdgeCAM-Depth</h3>
+<p data-zh="利用单个前置摄像头估计车辆前方目标的距离，重点处理物体边界模糊和尺度不确定的问题。">EdgeCAM-Depth estimates the distance to objects ahead from a single camera, with particular attention to object boundaries and scale.</p>
+<a class="record" href="https://patents.google.com/patent/CN121170739A/zh" target="_blank" rel="noopener noreferrer"><svg><use href="#file"/></svg>CN121170739B <span data-zh="（申请及授权记录）">(application and grant history)</span></a></article>
+<article><div class="meta"><time datetime="2026-06-30" data-zh="2026 年 6 月 30 日">30 June 2026</time><span data-zh="第一发明人">First-listed inventor</span></div>
+<h3 data-zh="地矿遥感图像处理方法、模型、系统及计算机可读存储介质">Remote sensing image processing for geology and mining</h3>
+<p data-zh="融合两期遥感影像的通道和空间特征，生成变化概率图。">The method combines channel and spatial attention across two observation dates to map the probability of change.</p>
+<a class="record" href="https://patents.google.com/patent/CN120259888B/en" target="_blank" rel="noopener noreferrer"><svg><use href="#file"/></svg>CN120259888B</a></article>
+<article><div class="meta"><time datetime="2024-12-03" data-zh="2024 年 12 月 3 日">3 December 2024</time><span data-zh="第一发明人">First-listed inventor</span></div>
+<h3 data-zh="一种会话语义识别方法及装置">Intent recognition in spoken conversations</h3>
+<p data-zh="将会话音频转写为文本，结合关键词和上下文识别说话人的意图。">The system transcribes a conversation and combines keywords with their context to identify the speaker’s intent.</p>
+<a class="record" href="https://patents.google.com/patent/CN118211593B/zh" target="_blank" rel="noopener noreferrer"><svg><use href="#file"/></svg>CN118211593B</a></article>
+<article><div class="meta"><time datetime="2024-10-18" data-zh="2024 年 10 月 18 日">18 October 2024</time><span data-zh="第一发明人">First-listed inventor</span></div>
+<h3 data-zh="一种骨龄识别建模与预测方法及装置">Image-based bone age estimation</h3>
+<p data-zh="从影像中分割出感兴趣区域，提取特征用于骨龄预测。">The method isolates regions of interest in an image and uses their visual features to estimate bone age.</p>
+<a class="record" href="https://patents.google.com/patent/CN118212420B/en" target="_blank" rel="noopener noreferrer"><svg><use href="#file"/></svg>CN118212420B</a></article>
+</div>
+</section>
+<section id="background" class="row"><h2 data-zh="个人经历">Background</h2>
+<div class="entries history">
+<article><div><h3 data-zh="云南省地矿测绘院有限公司">Yunnan Geological and Mining Surveying and Mapping Institute Co., Ltd.</h3><p data-zh="算法工程师 · 大数据中心">Algorithm Engineer, Big Data Center</p></div><span data-zh="2024 年 7 月至今">Jul 2024 – Present</span></article>
+<article><div><h3 data-zh="北京航空航天大学">Beihang University</h3><p data-zh="硕士 · 软件学院 · 移动云计算方向">Master’s degree, School of Software · Mobile cloud computing</p></div><span>2013 – 2016</span></article>
+<article><div><h3 data-zh="北京交通大学">Beijing Jiaotong University</h3><p data-zh="本科 · 计算机科学与技术">Bachelor’s degree in Computer Science and Technology</p></div><span>2006 – 2010</span></article>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Yongzhe Zhang</span><a href="mailto:albertzhangyongzhe@gmail.com"><svg><use href="#mail"/></svg>albertzhangyongzhe@gmail.com</a></div></footer>
+<dialog aria-labelledby="currentTitle">
+<div class="playerHead"><h3 id="currentTitle"></h3><button id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<video id="film" controls playsinline preload="none"></video><p class="caption"></p><a id="direct" data-zh="直接打开视频" target="_blank" rel="noopener">Open video file</a>
+</dialog>
+</body>
+</html>
