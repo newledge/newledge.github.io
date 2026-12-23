@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Yunnan Key Laboratory of Intelligent Monitoring and Spatiotemporal Big Data Governance of Natural Resources · Yongzhe Zhang</title>
+<meta name="description" content="Yongzhe Zhang’s research affiliation in Kunming, Yunnan, and selected work on building segmentation in remote sensing images.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.lab-top{display:flex;align-items:center;gap:1.4rem;padding:clamp(2.7rem,6vw,5.5rem) 0 2.7rem}
+.lab-top>div{flex:1;min-width:0}
+.lab-top img{width:32%;height:auto}
+h1{display:block;font-size:clamp(2rem,3.3vw,3.12rem);letter-spacing:-.035em;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere;margin:.9rem 0}
+html[lang=zh-CN] h1{line-height:1.4}
+main p:not(.field){color:var(--soft);font-size:1.06rem;max-width:46em}
+main a,footer a{color:var(--blue);text-decoration:underline;text-decoration-color:#b6caee;text-underline-offset:.23em}
+main a:hover,footer a:hover{text-decoration-color:currentColor}
+.read{display:inline-block;margin-top:1rem}
+.lab-project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:5%;align-items:center}
+.lab-project h2{margin:.65rem 0 1rem}
+video{height:auto;max-height:none;border-radius:12px}
+@media(max-width:800px){.lab-top img{display:none}.lab-top{padding:2.5rem 0 2rem}.lab-project{display:flex;flex-direction:column;gap:1.4rem;align-items:stretch}.lab-top h1{font-size:clamp(1.8rem,6.9vw,2.6rem)}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="mark.svg" alt="" width="39" height="36">Yongzhe Zhang</a>
+<button class="language" type="button" lang="zh-CN" aria-label="切换到中文"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>中文</span></button>
+</div></header>
+<main class="wrap">
+<div class="lab-top">
+<div>
+<p class="field" data-zh="张永哲 · 科研单位">Yongzhe Zhang · Research affiliation</p>
+<h1 data-zh="云南省自然资源智能监测与时空大数据治理重点实验室">Yunnan Key Laboratory of Intelligent Monitoring and Spatiotemporal Big Data Governance of Natural Resources</h1>
+<p data-zh="实验室位于云南昆明，由云南省国土资源信息中心、云南省地矿测绘院有限公司和昆明理工大学联合建设。研究方向包括高原山地自然资源监测与时空数据治理。">Based in Kunming, the laboratory brings together the Yunnan Provincial Land and Resources Information Center, Yunnan Geological and Mining Surveying and Mapping Institute Co., Ltd., and Kunming University of Science and Technology. Its research covers natural resource monitoring in mountainous regions and the management of geospatial data over time.</p>
+<a class="read" href="https://dnr.yn.gov.cn/html/2024/xwdt_1014/4047805.html" rel="noopener noreferrer" target="_blank" data-zh="云南省自然资源厅 · 实验室获批建设公告">Provincial announcement on the laboratory’s establishment (in Chinese)</a>
+</div>
+<img src="terrain.webp" width="1536" height="1024" alt="">
+</div>
+<section class="lab-project">
+<div>
+<p class="field" data-zh="我的研究 · 遥感影像">My research · Remote sensing</p>
+<h2 data-zh="从连片屋顶到单栋建筑">Separating buildings with adjoining roofs</h2>
+<p id="demo" data-zh="两栋建筑的屋顶紧挨在一起时，模型可能把它们识别成一整片。我用同一幅影像对比两种分割结果。视频中，V7 标出了连片区域，A5 则用不同颜色和轮廓区分相邻建筑。">When roofs touch, a model can label several buildings as one. I compare two segmentation results on the same image. V7 marks connected regions, while A5 uses distinct colors and outlines to separate neighboring buildings.</p>
+<a class="read" href="./#research" data-zh="查看我的其他研究方向">Explore my other research</a>
+</div>
+<video aria-describedby="demo" controls playsinline preload="none" width="1280" height="720" poster="geo.jpg" src="geo.mp4"></video>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Yongzhe Zhang</span><a href="./" data-zh="返回个人主页">Back to my homepage</a></div></footer>
+<script>
+const toggle=document.querySelector('.language');
+const labels=Array.from(document.querySelectorAll('[data-zh]'),el=>[el,el.textContent]);
+function setLanguage(zh){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ for(const [el,en] of labels)el.textContent=zh?el.dataset.zh:en;
+ document.title=document.querySelector('h1').textContent+(zh?' · 张永哲':' · Yongzhe Zhang');
+ toggle.lang=zh?'en':'zh-CN';
+ toggle.querySelector('span').textContent=zh?'English':'中文';
+ toggle.setAttribute('aria-label',zh?'Switch to English':'切换到中文');
+ document.querySelector('video').setAttribute('aria-label',document.querySelector('h2').textContent);
+}
+let chinese=false;
+try{chinese=localStorage.getItem('language')==='zh'}catch{}
+setLanguage(chinese);
+toggle.onclick=()=>{
+ chinese=!chinese;
+ setLanguage(chinese);
+ try{localStorage.setItem('language',chinese?'zh':'en')}catch{}
+};
+</script>
+</body>
+</html>
