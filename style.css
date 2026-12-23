@@ -138,3 +138,37 @@ html[lang=zh-CN] .grants{font-size:clamp(.8rem,3.6vw,.96rem)}
 .record{flex-wrap:wrap;row-gap:3px}
 @media(min-width:801px) and (max-width:1080px){.films h3 span{white-space:normal}}
 @media(max-width:360px){.films h3{font-size:1.05rem}}
+
+/* Project notes */
+.portfolio-heading,.project-links,#portfolio a{display:flex;align-items:center}
+.portfolio-heading{justify-content:space-between;gap:12px;flex-wrap:wrap}
+#portfolio a{color:var(--blue);gap:.35em;font-size:.95rem;line-height:1.45;min-height:32px;font-weight:700}
+#portfolio a:hover span{text-decoration:underline;text-underline-offset:4px}
+#portfolio a svg{width:.86em;height:.86em;stroke-width:1.8}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(32px,4vw,72px);margin-top:4px}
+.projects article{display:flex;flex-direction:column;padding:29px 0 25px}
+.projects article:nth-child(n+4){border-top:1px solid var(--line);padding-bottom:0}
+.project-drawing{width:46px;height:42px;margin-bottom:14px;color:var(--blue);stroke-width:1.65}
+.project-drawing .wash{fill:#e2edff}
+.projects p{margin:6px 0 11px;line-height:1.56}
+.project-links{gap:4px 20px;flex-wrap:wrap;margin-top:auto}
+@media(min-width:801px) and (max-width:1000px){
+  .bar{gap:15px}nav{gap:15px;font-size:.9rem}.language{padding-left:14px}
+}
+@media(max-width:900px){
+  .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .projects article:nth-child(n+3){border-top:1px solid var(--line);padding-bottom:24px}
+  .projects article:nth-child(n+5){padding-bottom:0}
+}
+@media(max-width:620px){
+  .portfolio-heading{display:block;margin-bottom:10px}
+  .portfolio-heading a{width:fit-content;margin-top:7px}
+  .projects{display:block}
+  .projects article,.projects article:nth-child(n+3){display:block;padding:21px 0 18px 49px;position:relative}
+  .projects article+article{border-top:1px solid var(--line)}
+  .projects article:last-child{padding-bottom:0}
+  .projects h3{font-size:1.15rem}
+  .project-drawing{position:absolute;left:0;top:18px;width:35px;height:32px}
+  .projects p{margin-bottom:7px}
+  .project-links{gap:2px 16px}
+}
