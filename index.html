@@ -82,91 +82,21 @@
 </article>
 </div>
 <style>
-#lens{position:relative;isolation:isolate;overflow:hidden;margin-top:32px;padding:32px 4%;border-radius:14px;background:radial-gradient(ellipse at 72% 53%,#163755,#07162d 65%);color:white;display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-height:350px;justify-content:space-between}
-#lens canvas{position:absolute;right:0;top:0;width:59%;height:100%;touch-action:pan-y;cursor:grab}
-#lens .by{display:flex;align-items:center;gap:10px;font:600 11px system-ui;letter-spacing:.15em}
-#lens .by svg{width:36px}
-#lens h3{font:normal clamp(29px,3.5vw,46px)/1.12 Lora,Georgia,serif;color:white;margin:10px 0 12px}
-#lens p{margin:0;color:#c1d2e8;font:15px/1.52 system-ui;max-width:30ch}
-#lens .info{width:41%}
-#lens .eyebrow{font:12px monospace;letter-spacing:.08em;color:#82e3e0}
-#lens .tools{display:flex;gap:8px}
-#lens button{font:600 14px system-ui;color:white;border:1px solid #7790ae;background:#122a44;padding:8px 16px;border-radius:22px;cursor:pointer}
-#lens button:hover{border-color:white}
-#lens button[aria-pressed=true]{color:#07162d;background:#83ebe2;border-color:transparent}
-#lens button:nth-child(2)[aria-pressed=true]{background:#c0acff}
-#lens button:focus-visible{outline:2px solid white;outline-offset:3px}
-@media(max-width:700px){#lens{padding:22px;gap:16px}#lens canvas{position:relative;width:100%;height:clamp(205px,62vw,300px)}#lens .info{width:100%}#lens p{max-width:100%;font-size:14px}#lens h3{margin:5px 0 8px}#lens .tools{align-self:center}}
+#lens{display:grid;grid-template-columns:minmax(0,42%) 1fr;align-items:center;gap:5%;margin-top:36px;background:#edf4f9;border-radius:16px;padding:3%}
+#lens video{display:block;width:100%;aspect-ratio:4/5;border-radius:9px;background:#fff}
+#lens h3{font:normal clamp(27px,3.3vw,43px)/1.16 Lora,Georgia,serif;margin:.5em 0}
+#lens p{font-size:16px;line-height:1.6;color:#3e5265;margin:1em 0}
+#lens small{color:#156879;font:600 12px monospace;letter-spacing:.08em}
+#lens a{display:inline-block;padding:10px 17px;border-radius:22px;background:#144ed3;color:white;text-decoration:none}
+@media(max-width:640px){#lens{display:block;padding:16px}#lens video{margin-bottom:20px}}
 </style>
-<div id="lens" role="group" aria-label="Tc/Re Chelator Lens">
-<div class="by"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 42" fill="none" stroke="#80e7ee" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
-<path d="M2 34 19 6l5 8 5-8 17 28H2Z"/><path d="m10 34 12-19m-4 19 11-18 7 11H22m7-6 3 6"/><path d="m26 34 3-5m5 5 2-3"/></svg>
- YONGZHE ZHANG</div>
-<div class="info"><div class="eyebrow">L4 &nbsp; / &nbsp; [M(CO)₃]⁺</div>
-<h3 data-zh="锝与铼的配位">Tc/Re Chelator Lens</h3>
-<p data-zh="三个氮原子如何围住金属中心？拖动模型，从不同角度观察虚线标出的配位关系。">Three nitrogen atoms surround the metal center. Drag to explore the dashed coordination links.</p>
-</div>
-<canvas aria-label="L4 · Tc/Re"></canvas>
-<div class="tools"><button type="button" aria-pressed="true" data-zh="锝 Tc">Tc</button><button type="button" aria-pressed="false" data-zh="铼 Re">Re</button><button type="button" id="motion"></button></div>
-</div>
+<article id="lens"><video controls muted loop playsinline preload="metadata" poster="lens.jpg" src="lens.mp4" aria-label="Tc/Re · L4"></video>
+<div><small>CHELATOR LENS &nbsp; / &nbsp; 00:24</small><h3 data-zh="锝与铼的配位">Tc/Re coordination</h3>
+<p data-zh="从 L4 整体结构拉近到金属中心，看看哪三个氮原子参与配位。锝与铼共用同一个参照构型，画面仅作示意。">Zoom from the L4 scaffold to the three nitrogen atoms coordinating the metal center. Both metals are shown in the same illustrative geometry.</p>
+<a href="lens.html" data-zh="打开交互观察台 ↗">Explore the model ↗</a></div></article>
 <script>
-(()=>{
-const data={"a": [["O", -2.89, -1.81, 1.96], ["C", -2.58, -1.46, 3.09], ["O", -3.51, -1.41, 4.07], ["C", -1.2, -1.01, 3.54], ["N", -0.95, 0.4, 3.21], ["C", 0.06, 1.07, 4.07], ["C", 1.52, 0.45, 4.33], ["N", 2.53, 0.4, 3.21], ["C", 3.45, 1.55, 3.24], ["C", 4.48, 1.44, 4.37], ["O", 4.54, 0.62, 5.27], ["O", 5.39, 2.44, 4.31], ["C", 1.73, 0.43, 2.0], ["C", 1.97, 0.13, 0.54], ["N", 0.67, 0.4, -0.16], ["C", 0.76, -0.16, -1.53], ["C", -0.29, 0.47, -2.46], ["O", -0.22, 1.63, -2.86], ["N", -1.31, -0.39, -2.81], ["C", -2.34, -0.01, -3.76], ["C", -2.08, -0.64, -5.1], ["C", -2.73, -1.83, -5.47], ["C", -2.47, -2.42, -6.7], ["C", -1.56, -1.84, -7.58], ["C", -0.9, -0.66, -7.22], ["C", -1.16, -0.07, -5.98], ["C", -0.56, -0.07, 0.56], ["C", -1.1, 0.81, 1.79]], "b": [[0, 1, 2], [1, 2, 1], [1, 3, 1], [3, 4, 1], [4, 5, 1], [5, 6, 1], [6, 7, 1], [7, 8, 1], [8, 9, 1], [9, 10, 2], [9, 11, 1], [7, 12, 1], [12, 13, 1], [13, 14, 1], [14, 15, 1], [15, 16, 1], [16, 17, 2], [16, 18, 1], [18, 19, 1], [19, 20, 1], [20, 21, 1.5], [21, 22, 1.5], [22, 23, 1.5], [23, 24, 1.5], [24, 25, 1.5], [14, 26, 1], [26, 27, 1], [27, 4, 1], [25, 20, 1.5]], "d": [4, 7, 14], "m": [0.75, 1.55, 2.09], "c": []};
-const root=document.getElementById('lens'),cv=root.querySelector('canvas'),g=cv.getContext('2d'),[tc,re,play]=root.querySelectorAll('button');
-let t=1,spin=0,metal='Tc',running=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false,drag=null,frame,last=0;
-const atoms=data.a.slice(),bonds=data.b.slice(),m=data.m,M=atoms.push(['M',...m])-1;
-for(const i of data.d){
- let v=m.map((x,k)=>x-atoms[i][k+1]),r=Math.hypot(...v);
- const point=(s,l)=>atoms.push([s,...m.map((x,k)=>x+l*v[k]/r)])-1;
- let c=point('C',1.92),o=point('O',3.06);bonds.push([M,c,1],[c,o,3],[M,i,0]);
-}
-function draw(){
- const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
- const d=Math.min(devicePixelRatio,2),zh=document.documentElement.lang==='zh-CN';
- if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
- g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
- const col=metal==='Tc'?'#61f9db':'#be9aff',u=Math.min(w/17,h/11.8);
- g.save();g.translate(w/2,h*.49);g.textAlign='center';g.textBaseline='middle';
- for(let i=0;i<3;i++){g.beginPath();g.ellipse(0,0,u*(6.9+i*.42),u*(3.85+i*.44),-.24,0,Math.PI*2);g.strokeStyle='#a2dafe22';g.setLineDash(i===1?[2,6]:[]);g.stroke()}
- g.setLineDash([]);
- let a=.33+t*.31+spin,b=.47*Math.sin(t*.42);
- const P=atoms.map(([s,x,y,z])=>{
- let Y=y*Math.cos(a)-x*Math.sin(a),Z=x*Math.cos(a)+y*Math.sin(a),X=z+1.05;
- let depth=Z*Math.cos(b)+X*Math.sin(b),scale=30/(30-depth);
- return [(X*Math.cos(b)-Z*Math.sin(b))*scale*u,-Y*scale*u,depth,scale*u*(s==='M'?.68:s==='C'?.29:.35),s]});
- const q=[];
- bonds.forEach(([i,j,n])=>{
- let [x,y,z]=P[i],[X,Y,Z]=P[j];
- const theta=Math.atan2(Y-y,X-x),len=Math.hypot(X-x,Y-y);
- for(let p=0;p<8;p++)q.push([z+(Z-z)*(p+.5)/8,()=>{
- g.save();g.translate(x,y);g.rotate(theta);g.strokeStyle=n?'#b3c3d9':col;g.lineWidth=u*(n>1.5?.065:n?.135:.078);
- if(!n){g.setLineDash([u*.17,u*.105]);g.lineDashOffset=p*len/8-t*u*.34}
- for(let k=0;k<(n>=2?n:1);k++){let off=n>=2?(k-(n-1)/2)*u*.135:0;g.beginPath();g.moveTo(p*len/8,off);g.lineTo((p+1)*len/8+.4,off);g.stroke()}g.restore()
- }])
- });
- P.forEach(([x,y,z,r,s],i)=>q.push([z,()=>{
- let color={C:'#98adc6',N:'#419bff',O:'#ff695c',M:col}[s];
- if(i===M||data.d.includes(i)){g.beginPath();g.arc(x,y,r*1.32,0,7);g.strokeStyle=col;g.globalAlpha=.65+.27*Math.sin(t*3);g.stroke();g.globalAlpha=1}
- let f=g.createRadialGradient(x-r*.35,y-r*.45,0,x,y,r);f.addColorStop(0,'#fcffff');f.addColorStop(.36,color);f.addColorStop(.82,color);f.addColorStop(1,'#152842');
- g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill();
- if(i===M){g.font='bold '+r*.93+'px system-ui';g.fillStyle='#061829';g.fillText(metal,x,y)}
- }]));
- q.sort((a,b)=>a[0]-b[0]).forEach(e=>e[1]());g.restore();
- g.fillStyle='#c3d7ed';g.font='11px system-ui';g.textAlign='center';g.fillText(zh?'配位示意图 · 两种金属共用参照构型':'Schematic · shared reference geometry',w/2,h-10);
- play.textContent=running?(zh?'暂停':'Pause'):(zh?'播放':'Play');
-}
-function tick(now){if(last)t+=Math.min(now-last,80)/1000;last=now;draw();frame=requestAnimationFrame(tick)}
-function refresh(){cancelAnimationFrame(frame);last=0;draw();if(running&&visible&&drag===null)frame=requestAnimationFrame(tick)}
-play.onclick=()=>{running=!running;refresh()};
-[tc,re].forEach((btn,i)=>btn.onclick=()=>{metal=i?'Re':'Tc';[tc,re].forEach(el=>el.setAttribute('aria-pressed',String(btn===el)));refresh()});
-cv.onpointerdown=e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId);refresh()};
-cv.onpointermove=e=>{if(drag!==null){spin+=(e.clientX-drag)*.015;drag=e.clientX;draw()}};
-cv.onlostpointercapture=()=>{drag=null;refresh()};
-new ResizeObserver(refresh).observe(cv);
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(root);
-new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-refresh();
-})();
+(()=>{const v=document.querySelector('#lens video');let manual=false;v.addEventListener('pause',()=>{if(!v.dataset.off)manual=true});v.addEventListener('play',()=>manual=false);
+new IntersectionObserver(([e])=>{if(e.isIntersecting){delete v.dataset.off;if(!manual&&!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})}else{v.dataset.off='1';v.pause()}},{threshold:.25}).observe(v)})();
 </script>
 </section>
 <section id="research" class="row">

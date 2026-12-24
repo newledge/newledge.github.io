@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tc/Re · L4 配位观察台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e5ebf0;color:#132c41;font:2.15cqw Arial,"Noto Sans CJK SC",sans-serif}main{container-type:inline-size;max-width:864px;margin:auto;background:#fafcfd}#desk{font-size:2cqw;padding:2cqw;height:125cqw;display:flex;flex-direction:column;gap:1.25cqw}
+header,footer,nav,.bar,.legend,.panel{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:.25cqw solid;padding-bottom:1.5cqw}svg{width:6cqw}b{font-size:3cqw}small,footer,.mono{font:1.65cqw monospace;letter-spacing:.08em}small{display:block;color:#456177;margin-top:.55cqw}
+header div{margin-right:auto;margin-left:1.3cqw}button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;background:white;border:.15cqw solid #afc3ce;padding:.8cqw 1.7cqw;border-radius:.6cqw}
+nav{gap:1cqw}nav button{flex:1;text-align:left;font-weight:bold;padding:1.4cqw}
+button[aria-pressed=true]{background:#103a53;color:white;border-color:#103a53}button[aria-pressed=true] small{color:#a3e9ee}
+#lens{height:61cqw;background:radial-gradient(ellipse,#204765,#06172b 80%);position:relative;color:white;overflow:hidden;border-radius:1cqw}
+canvas{width:100%;height:100%;touch-action:pan-y;cursor:grab}.bar{position:absolute;top:2cqw;left:2cqw;right:2cqw;pointer-events:none}.bar button{background:#122b40;pointer-events:auto;border-color:#61849b}
+.legend{justify-content:center;gap:3cqw;font-size:1.9cqw}i{display:inline-block;border-radius:50%;width:1.55cqw;height:1.55cqw;margin-right:.55cqw}
+.panel,article{border:1px solid #b2c5cf;border-radius:.6cqw;padding:1.5cqw;background:white}
+.panel{justify-content:start;gap:1cqw}.panel div{margin-right:auto}article{display:flex;gap:2cqw;align-items:center;flex:1}#num{font:6cqw Georgia;color:#10737f;border-right:1px solid #bdd4db;padding:1cqw 2cqw 1cqw 1cqw}p{margin:.6cqw 0;font-size:2.15cqw;line-height:1.55}footer{color:#49647a}progress{width:100%;height:.55cqw;accent-color:#0a938d}#spot{color:#017978}
+</style><main><div id="desk"><header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 42" fill="none" stroke="#154be0" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2 34 19 6l5 8 5-8 17 28H2Z"/><path d="m10 34 12-19m-4 19 11-18 7 11H22m7-6 3 6"/><path d="m26 34 3-5m5 5 2-3"/></svg>
+<div><b>Tc/Re · 配位观察台</b><small>CHELATOR LENS / YONGZHE ZHANG</small></div><a href="./">newledge.github.io</a></header>
+<nav></nav><div id="lens"><canvas aria-label="三维配位示意"></canvas><div class="bar"><span class="mono" id="label"></span><button id="motion">暂停</button></div></div>
+<div class="legend"><span><i style="background:#8296af"></i>碳 C</span><span><i style="background:#2889ff"></i>氮 N</span><span><i style="background:#ff685d"></i>氧 O</span><span id="ion"></span><span>┄ 配位</span></div>
+<div class="panel"><div><strong>金属中心</strong><small>METAL CENTER</small></div><button id="tc">锝 Tc</button><button id="re">铼 Re</button><button id="again">从头播放 ↺</button></div>
+<article><div id="num"></div><div><b id="spot"></b><p></p></div></article><progress max="24" value="0"></progress><footer><span>L4 · REFERENCE ONLY</span><span>共用参照构型 · 配位示意 · 非实测结果</span></footer></div></main><script>
+(()=>{
+const data={"a": [["O", -2.89, -1.81, 1.96], ["C", -2.58, -1.46, 3.09], ["O", -3.51, -1.41, 4.07], ["C", -1.2, -1.01, 3.54], ["N", -0.95, 0.4, 3.21], ["C", 0.06, 1.07, 4.07], ["C", 1.52, 0.45, 4.33], ["N", 2.53, 0.4, 3.21], ["C", 3.45, 1.55, 3.24], ["C", 4.48, 1.44, 4.37], ["O", 4.54, 0.62, 5.27], ["O", 5.39, 2.44, 4.31], ["C", 1.73, 0.43, 2.0], ["C", 1.97, 0.13, 0.54], ["N", 0.67, 0.4, -0.16], ["C", 0.76, -0.16, -1.53], ["C", -0.29, 0.47, -2.46], ["O", -0.22, 1.63, -2.86], ["N", -1.31, -0.39, -2.81], ["C", -2.34, -0.01, -3.76], ["C", -2.08, -0.64, -5.1], ["C", -2.73, -1.83, -5.47], ["C", -2.47, -2.42, -6.7], ["C", -1.56, -1.84, -7.58], ["C", -0.9, -0.66, -7.22], ["C", -1.16, -0.07, -5.98], ["C", -0.56, -0.07, 0.56], ["C", -1.1, 0.81, 1.79]], "b": [[0, 1, 2], [1, 2, 1], [1, 3, 1], [3, 4, 1], [4, 5, 1], [5, 6, 1], [6, 7, 1], [7, 8, 1], [8, 9, 1], [9, 10, 2], [9, 11, 1], [7, 12, 1], [12, 13, 1], [13, 14, 1], [14, 15, 1], [15, 16, 1], [16, 17, 2], [16, 18, 1], [18, 19, 1], [19, 20, 1], [20, 21, 1.5], [21, 22, 1.5], [22, 23, 1.5], [23, 24, 1.5], [24, 25, 1.5], [14, 26, 1], [26, 27, 1], [27, 4, 1], [25, 20, 1.5]], "d": [4, 7, 14], "m": [0.75, 1.55, 2.09], "c": []};
+const root=document.getElementById('lens'),cv=root.querySelector('canvas'),g=cv.getContext('2d'),[tc,re,play]=['tc','re','motion'].map(id=>document.getElementById(id));
+let t=0,spin=0,metal='Tc',running=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false,drag=null,frame,last=0;
+const atoms=data.a.slice(),bonds=data.b.slice(),m=data.m,M=atoms.push(['M',...m])-1;
+for(const i of data.d){
+ let v=m.map((x,k)=>x-atoms[i][k+1]),r=Math.hypot(...v);
+ const point=(s,l)=>atoms.push([s,...m.map((x,k)=>x+l*v[k]/r)])-1;
+ let c=point('C',1.92),o=point('O',3.06);bonds.push([M,c,1],[c,o,3],[M,i,0]);
+}
+const el=id=>document.getElementById(id);
+const scenes=[['整体结构','OVERVIEW','从 L4 参照结构开始','观察分子的整体轮廓。沿着灰蓝色的碳骨架，找到蓝色的氮原子。'],['配位位点','DONORS','哪些氮参与配位？','观察带光环的三个氮原子。虚线标出它们与金属中心的配位关系。'],['金属中心','CORE','靠近三羰基核心','沿金属中心向外看，三组碳氧单元分布在供体原子的对侧。'],['切换金属','COMPARE','从锝切换到铼','紫色标出铼。两种金属共用一个示意构型，不能据此判断结合强弱。']];
+const steps=scenes.map(([name,en],i)=>{let n=document.createElement('button');n.innerHTML='0'+(i+1)+'  '+name+'<small>'+en+'</small>';document.querySelector('nav').append(n);n.onclick=()=>{t=i*6+2;manual=null;spin=0;draw()};return n});
+let manual=null,prev='';
+function draw(){
+const phase=Math.floor(t/6);metal=manual||(phase===3?'Re':'Tc');
+let key=phase+metal+running;
+if(key!==prev){
+prev=key;steps.forEach((n,i)=>n.setAttribute('aria-pressed',String(i===phase)));
+[tc,re].forEach((n,i)=>n.setAttribute('aria-pressed',String(i===+(metal==='Re'))));
+el('label').textContent='L4   /   ['+metal+'(CO)₃]⁺';
+el('ion').innerHTML='<i style="background:'+(metal==='Tc'?'#12b59e':'#945be9')+'"></i>'+metal;
+el('num').textContent='0'+(phase+1);el('spot').textContent=phase===3&&manual?'金属中心示意':scenes[phase][2];
+document.querySelector('article p').textContent=phase===3&&manual?'切换金属标记，观察相同参照构型中的相对位置。':scenes[phase][3];
+}
+document.querySelector('progress').value=t;
+const ease=x=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x)));
+let k=ease((t-4)/4)-ease((t-20)/4),l=ease((t-10)/4)-ease((t-17)/4);
+
+ const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
+ const d=Math.min(devicePixelRatio,2),zh=document.documentElement.lang==='zh-CN';
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+ const col=metal==='Tc'?'#61f9db':'#be9aff',u=w/18*(1+.5*k+.38*l);
+ g.save();g.translate(w/2,h*.49);g.textAlign='center';g.textBaseline='middle';
+ for(let i=0;i<3;i++){g.beginPath();g.ellipse(0,0,w/18*(6.9+i*.42),w/18*(3.85+i*.44),-.24,0,Math.PI*2);g.strokeStyle='#a2dafe22';g.setLineDash(i===1?[2,6]:[]);g.stroke()}
+ g.setLineDash([]);
+ let a=.2+t*Math.PI/12+spin-.7*l,b=.28*Math.sin(t*Math.PI/6);
+ const P=atoms.map(([s,x,y,z])=>{
+ x-=.75*k;y-=1.12*k;z-=3.14*k;let Y=y*Math.cos(a)-x*Math.sin(a),Z=x*Math.cos(a)+y*Math.sin(a),X=z+1.05;
+ let depth=Z*Math.cos(b)+X*Math.sin(b),scale=30/(30-depth);
+ return [(X*Math.cos(b)-Z*Math.sin(b))*scale*u,-Y*scale*u,depth,scale*u*(s==='M'?.68:s==='C'?.29:.35),s]});
+ const q=[];
+ bonds.forEach(([i,j,n])=>{
+ let [x,y,z]=P[i],[X,Y,Z]=P[j];
+ const theta=Math.atan2(Y-y,X-x),len=Math.hypot(X-x,Y-y);
+ for(let p=0;p<8;p++)q.push([z+(Z-z)*(p+.5)/8,()=>{
+ g.save();g.translate(x,y);g.rotate(theta);g.strokeStyle=n?'#b3c3d9':col;g.lineWidth=u*(n>1.5?.065:n?.135:.078);
+ if(!n){g.setLineDash([u*.17,u*.105]);g.lineDashOffset=p*len/8-t*u*.34}
+ for(let k=0;k<(n>=2?n:1);k++){let off=n>=2?(k-(n-1)/2)*u*.135:0;g.beginPath();g.moveTo(p*len/8,off);g.lineTo((p+1)*len/8+.4,off);g.stroke()}g.restore()
+ }])
+ });
+ P.forEach(([x,y,z,r,s],i)=>q.push([z,()=>{
+ let color={C:'#98adc6',N:'#419bff',O:'#ff695c',M:col}[s];
+ if(i===M||data.d.includes(i)){g.beginPath();g.arc(x,y,r*1.32,0,7);g.strokeStyle=col;g.globalAlpha=.65+.27*Math.sin(t*3);g.stroke();g.globalAlpha=1}
+ let f=g.createRadialGradient(x-r*.35,y-r*.45,0,x,y,r);f.addColorStop(0,'#fcffff');f.addColorStop(.36,color);f.addColorStop(.82,color);f.addColorStop(1,'#152842');
+ g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+ if(i===M){g.font='bold '+r*.93+'px system-ui';g.fillStyle='#061829';g.fillText(metal,x,y)}
+ }]));
+ q.sort((a,b)=>a[0]-b[0]).forEach(e=>e[1]());g.restore();
+ g.fillStyle='#c3d7ed';g.font='11px system-ui';g.textAlign='center';
+ play.textContent=running?'暂停':'播放';
+}
+function tick(now){if(last)t=(t+Math.min(now-last,100)/1000)%24;last=now;draw();frame=requestAnimationFrame(tick)}
+function refresh(){cancelAnimationFrame(frame);last=0;draw();if(running&&drag===null)frame=requestAnimationFrame(tick)}
+play.onclick=()=>{running=!running;refresh()};
+[tc,re].forEach((n,i)=>n.onclick=()=>{manual=i?'Re':'Tc';running=false;refresh()});
+el('again').onclick=()=>{t=spin=0;manual=null;running=true;refresh()};
+cv.onpointerdown=e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId);refresh()};
+cv.onpointermove=e=>{if(drag!==null){spin+=(e.clientX-drag)*.015;drag=e.clientX;draw()}};
+cv.onlostpointercapture=()=>{drag=null;refresh()};
+new ResizeObserver(refresh).observe(cv);
+refresh();
+})();
+</script></html>
