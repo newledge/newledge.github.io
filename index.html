@@ -15,6 +15,17 @@
 .lab-link:hover{text-decoration-color:currentColor}
 .post .lab-link{display:block;margin-top:.35rem;max-width:34em;line-height:1.48;text-wrap:balance}
 .history .lab-link{display:inline-block;margin-top:.2rem}
+.contact{display:grid;grid-template-columns:max-content 1fr;align-items:center;justify-items:start;gap:3px 20px;container:contacts / inline-size}
+.contact .email,.contact .orcid{grid-column:1/-1}
+.contact>a{min-height:36px;line-height:1.25}
+.contact>a svg{width:20px;height:20px}
+.contact>a:hover{text-decoration:underline;text-underline-offset:4px}
+@container contacts (min-width:33em){
+  .contact .email,.contact .orcid{grid-column:1}
+  .contact .social{grid-column:2;padding-left:20px;background:linear-gradient(#ccd5e1,#ccd5e1) left center/1px 21px no-repeat}
+  .contact .github{grid-row:1}
+  .contact .x-profile{grid-row:2}
+}
 #lens{margin-top:36px}
 #molevid{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(315px,1fr);align-items:center;gap:clamp(22px,2.5vw,36px);background:#eef4f9;padding:clamp(20px,2.1vw,30px);border-radius:18px}
 #molevid video{width:100%;max-height:none;border-radius:11px;background:#060f21;aspect-ratio:16/9;object-fit:contain}
@@ -37,6 +48,8 @@
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.3L21 10.8c1 .6 1 1.8 0 2.4L8.4 20.5C7.3 21.1 6 20.45 6 19.2Z"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H5a2.5 2.5 0 0 0-2.5 2.5v8A2.5 2.5 0 0 0 5 15.5h.5"/></symbol>
 <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h5"/></symbol>
+<symbol id="orcid-id" viewBox="0 0 256 256"><g stroke="none"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.8 0-21.7-13.7-39.8-43.7-39.8h-23.7z"/><circle cx="78.6" cy="56.8" r="10.1" fill="#fff"/></g></symbol>
+<symbol id="x-logo" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M2 2h6.25l5.36 7.15L19.87 2h2.05l-7.35 8.39L23.25 22H17l-5.93-7.92L4.14 22H2.08l8.03-9.16zM5.05 3.5l12.7 17h2.45l-12.7-17z"/></symbol>
 <symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.26.79-.56v-2.16c-3.21.69-3.89-1.36-3.89-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.11-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.97 10.97 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06a4.47 4.47 0 0 1 1.19 3.1c0 4.44-2.7 5.41-5.28 5.7.42.36.79 1.06.79 2.14v3.18c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7Z"/></symbol>
 </svg>
 <header><div class="wrap bar">
@@ -63,7 +76,9 @@
 <p class="summary" data-zh="我研究如何从影像中判断物体的边界、距离和运动轨迹。在遥感影像中，我关注如何分开紧挨着的建筑。在道路和机器人场景中，我研究如何预测物体下一刻的位置。">I study how machines perceive space and motion. In overhead imagery, I trace individual buildings where roofs touch. In road scenes and robotics, I estimate distances and predict where objects will move next.</p>
 <a class="grants" href="#patents"><span><strong>4</strong><span data-zh="项中国授权发明专利">granted Chinese invention patents</span></span><span><strong>3</strong><span data-zh="项为第一发明人">as first inventor</span></span></a>
 <div class="contact"><span class="email"><a href="mailto:albertzhangyongzhe@gmail.com"><svg><use href="#mail"/></svg>albertzhangyongzhe@gmail.com</a><button id="copyEmail" aria-label="Copy email" title="Copy email"><svg><use href="#copy"/></svg></button><span role="status" id="copied"></span></span>
-<a class="gh" href="https://github.com/newledge" target="_blank" rel="noopener noreferrer"><svg><use href="#git"/></svg>GitHub</a></div>
+<a class="orcid" href="https://orcid.org/0009-0006-2993-6437" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true"><use href="#orcid-id"/></svg>ORCID 0009-0006-2993-6437</a>
+<a class="social github" href="https://github.com/newledge" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+<a class="social x-profile" href="https://x.com/albertzhang220" target="_blank" rel="me noopener noreferrer" aria-label="X @albertzhang220"><svg aria-hidden="true"><use href="#x-logo"/></svg>@albertzhang220</a></div>
 </div>
 <div class="art" aria-hidden="true"><img src="terrain.webp" width="1536" height="1024" alt="" fetchpriority="high"></div>
 </section>
