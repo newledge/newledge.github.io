@@ -15,6 +15,20 @@
 .lab-link:hover{text-decoration-color:currentColor}
 .post .lab-link{display:block;margin-top:.35rem;max-width:34em;line-height:1.48;text-wrap:balance}
 .history .lab-link{display:inline-block;margin-top:.2rem}
+#lens{margin-top:36px}
+#molevid{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(315px,1fr);align-items:center;gap:clamp(22px,2.5vw,36px);background:#eef4f9;padding:clamp(20px,2.1vw,30px);border-radius:18px}
+#molevid video{width:100%;max-height:none;border-radius:11px;background:#060f21;aspect-ratio:16/9;object-fit:contain}
+#molevid video:fullscreen{border-radius:0;width:100%;height:100%;background:black}
+#molevid small{display:block;color:#166373;font-size:.77rem;letter-spacing:.09em;font-weight:700}
+#molevid h3{font:700 clamp(2rem,3vw,2.75rem)/1.12 DM,sans-serif;letter-spacing:-.047em;margin:10px 0 12px}
+#molevid h3 span{color:#0c6975}
+#molevid p{line-height:1.55;text-wrap:pretty}
+.mv-links{display:flex;align-items:center;flex-wrap:wrap;gap:9px 17px;margin-top:20px;font-weight:700;font-size:.93rem}
+.mv-links a:first-child{border-radius:24px;padding:10px 16px;background:var(--blue);color:white}
+.mv-links a:first-child:hover{background:#0b3694}
+.mv-links a+a{color:#355571;text-decoration:underline;text-underline-offset:4px;padding:.35em 0}
+.mv-links a+a:hover{color:var(--blue)}
+@media(max-width:930px){#molevid{grid-template-columns:1fr;gap:20px;padding:0 0 23px}#molevid video{border-radius:16px 16px 0 0}.mv-copy{padding-inline:5%}#molevid h3{margin:6px 0 10px}}
 </style>
 </head>
 <body>
@@ -81,22 +95,55 @@
 <p data-zh="道路录像与车辆位置、风险曲线同步回放，展示系统何时发出避险请求。车辆响应由程序模拟。">An offline replay aligns road footage with vehicle positions and a risk curve. It shows when the system requests an evasive maneuver and how a simulated vehicle responds.</p>
 </article>
 </div>
-<style>
-#lens{display:grid;grid-template-columns:minmax(0,42%) 1fr;align-items:center;gap:5%;margin-top:36px;background:#edf4f9;border-radius:16px;padding:3%}
-#lens video{display:block;width:100%;aspect-ratio:4/5;border-radius:9px;background:#fff}
-#lens h3{font:normal clamp(27px,3.3vw,43px)/1.16 Lora,Georgia,serif;margin:.5em 0}
-#lens p{font-size:16px;line-height:1.6;color:#3e5265;margin:1em 0}
-#lens small{color:#156879;font:600 12px monospace;letter-spacing:.08em}
-#lens a{display:inline-block;padding:10px 17px;border-radius:22px;background:#144ed3;color:white;text-decoration:none}
-@media(max-width:640px){#lens{display:block;padding:16px}#lens video{margin-bottom:20px}}
-</style>
-<article id="lens"><video controls muted loop playsinline preload="metadata" poster="lens.jpg" src="lens.mp4" aria-label="Tc/Re · L4"></video>
-<div><small>CHELATOR LENS &nbsp; / &nbsp; 00:24</small><h3 data-zh="锝与铼的配位">Tc/Re coordination</h3>
-<p data-zh="从 L4 整体结构拉近到金属中心，看看哪三个氮原子参与配位。锝与铼共用同一个参照构型，画面仅作示意。">Zoom from the L4 scaffold to the three nitrogen atoms coordinating the metal center. Both metals are shown in the same illustrative geometry.</p>
-<a href="lens.html" data-zh="打开交互观察台 ↗">Explore the model ↗</a></div></article>
+<div id="lens">
+<article id="molevid" aria-labelledby="mv-title">
+  <video controls muted loop playsinline preload="none" poster="molevid.jpg" src="molevid.mp4" aria-labelledby="mv-title" aria-describedby="mv-description">
+    <a href="molevid.mp4" data-zh="观看 MOLEVID AI 短片">Watch MOLEVID AI</a>
+  </video>
+  <div class="mv-copy">
+    <small data-zh="研究原型　 /　00:30">RESEARCH PROTOTYPE　/　00:30</small>
+    <h3 id="mv-title">MOLEVID <span>AI</span></h3>
+    <p id="mv-description" data-zh="从分子与靶点的形状匹配，到 L4 与锝、铼的配位，再看各部分如何组成核药分子。画面仅作结构示意，完整分子的表现仍需实验验证。">Explore how a molecule might fit a target, how L4 coordinates technetium or rhenium, and how the parts fit together in a radiopharmaceutical. The models are illustrative. The complete molecule still needs testing.</p>
+    <div class="mv-links">
+      <a href="lens.html" data-zh="探索锝与铼的配位模型 ↗">Explore the Tc/Re model ↗</a>
+      <a href="lens.mp4" data-zh="L4 演示 · 24 秒">L4 walkthrough · 24s</a>
+    </div>
+  </div>
+</article>
+</div>
 <script>
-(()=>{const v=document.querySelector('#lens video');let manual=false;v.addEventListener('pause',()=>{if(!v.dataset.off)manual=true});v.addEventListener('play',()=>manual=false);
-new IntersectionObserver(([e])=>{if(e.isIntersecting){delete v.dataset.off;if(!manual&&!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})}else{v.dataset.off='1';v.pause()}},{threshold:.25}).observe(v)})();
+(()=>{
+  const video = document.querySelector('#molevid video');
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false, pausedByViewer = false, autoPause = false;
+  function sync(){
+    if (!visible || document.hidden || document.querySelector('dialog')?.open) {
+      if(!video.paused) {
+        autoPause = true;
+        video.pause();
+      }
+    } else if(!pausedByViewer && video.paused && video.muted && !reduced.matches && !navigator.connection?.saveData) {
+      video.play().catch(()=>{});
+    }
+  }
+  video.addEventListener('pause',()=>{
+    if(!autoPause) pausedByViewer = true;
+    autoPause = false;
+  });
+  video.addEventListener('play',()=>{pausedByViewer = false});
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry])=>{
+      visible = entry.isIntersecting && entry.intersectionRatio >= .3;
+      sync();
+    }, {threshold:[0,.3]}).observe(video);
+    document.addEventListener('visibilitychange',sync);
+    document.addEventListener('DOMContentLoaded',()=>{
+      const modal = document.querySelector('dialog');
+      if (modal) new MutationObserver(sync).observe(modal,{attributes:true,attributeFilter:['open']});
+    });
+  }
+})();
 </script>
 </section>
 <section id="research" class="row">
